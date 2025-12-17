@@ -34,7 +34,7 @@ docker compose down
 
 ## Run tests
 ```bash
-docker compose run --rm backend bundle exec rspec
+docker compose run --rm backend-test bundle exec rspec
 ```
 
 ## Services
