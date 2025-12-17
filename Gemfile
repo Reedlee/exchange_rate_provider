@@ -52,3 +52,8 @@ group :development, :test do
   gem "rubocop-rails", require: false
   gem "pry-byebug"
 end
+
+group :test do
+  gem "vcr"
+  gem "webmock"
+end

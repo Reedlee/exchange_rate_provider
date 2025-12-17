@@ -1,0 +1,76 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing/daily.txt?date=14.12.2025
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - www.cnb.cz
+  response:
+    status:
+      code: 200
+      message: '200'
+    headers:
+      Date:
+      - Wed, 17 Dec 2025 11:04:07 GMT
+      Set-Cookie:
+      - JSESSIONID=718F3E846E35FF0862A1CE7DFBF1043F; Path=/; Secure; HttpOnly
+      - TS011598fb=017e903410481a319b9f3185a9b4c8722216e52221884bf2fe002e7d6c4cc87387c9f5693679171ef017ed0a1c0b3614b4ff6c5be8a9645e9ef32e77f077129a5b08620c24;
+        Path=/; Domain=.www.cnb.cz
+      Last-Modified:
+      - Wed, 17 Dec 2025 11:00:00 GMT
+      Content-Type:
+      - text/plain;charset=UTF-8
+      Content-Length:
+      - '905'
+      X-Frame-Options:
+      - SAMEORIGIN
+      Access-Control-Allow-Origin:
+      - apl.cnb.cz
+    body:
+      encoding: UTF-8
+      string: |
+        12 Dec 2025 #241
+        Country|Currency|Amount|Code|Rate
+        Australia|dollar|1|AUD|13.775
+        Brazil|real|1|BRL|3.831
+        Bulgaria|lev|1|BGN|12.393
+        Canada|dollar|1|CAD|15.020
+        China|renminbi|1|CNY|2.929
+        Denmark|krone|1|DKK|3.245
+        EMU|euro|1|EUR|24.240
+        Hongkong|dollar|1|HKD|2.654
+        Hungary|forint|100|HUF|6.304
+        Iceland|krona|100|ISK|16.334
+        IMF|SDR|1|XDR|28.235
+        India|rupee|100|INR|22.832
+        Indonesia|rupiah|1000|IDR|1.242
+        Israel|new shekel|1|ILS|6.444
+        Japan|yen|100|JPY|13.247
+        Malaysia|ringgit|1|MYR|5.039
+        Mexico|peso|1|MXN|1.146
+        New Zealand|dollar|1|NZD|12.005
+        Norway|krone|1|NOK|2.044
+        Philippines|peso|100|PHP|34.990
+        Poland|zloty|1|PLN|5.738
+        Romania|leu|1|RON|4.761
+        Singapore|dollar|1|SGD|16.000
+        South Africa|rand|1|ZAR|1.226
+        South Korea|won|100|KRW|1.399
+        Sweden|krona|1|SEK|2.226
+        Switzerland|franc|1|CHF|25.975
+        Thailand|baht|100|THB|65.508
+        Turkey|lira|100|TRY|48.541
+        United Kingdom|pound|1|GBP|27.648
+        USA|dollar|1|USD|20.664
+  recorded_at: Wed, 17 Dec 2025 11:04:07 GMT
+recorded_with: VCR 6.3.1
