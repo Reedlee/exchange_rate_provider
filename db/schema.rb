@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_16_095738) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_16_114218) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,4 +22,18 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_16_095738) do
     t.string "time_zone", null: false
     t.datetime "updated_at", null: false
   end
+
+  create_table "rates", force: :cascade do |t|
+    t.decimal "amount", precision: 15, scale: 2, null: false
+    t.datetime "created_at", null: false
+    t.decimal "exchange_rate", precision: 15, scale: 6, null: false
+    t.string "from_currency", null: false
+    t.bigint "provider_id", null: false
+    t.date "rate_date", null: false
+    t.string "to_currency", null: false
+    t.datetime "updated_at", null: false
+    t.index ["provider_id"], name: "index_rates_on_provider_id"
+  end
+
+  add_foreign_key "rates", "providers"
 end
