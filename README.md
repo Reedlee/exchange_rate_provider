@@ -2,16 +2,14 @@
 
 This README documents steps to get the application up and running locally.
 
-Things you may want to cover:
-
 ## System dependencies
   install postgres, docker, docker compose
 
-## Docker inialize
+## Docker initialize
 Build and start services in detached mode:
 
 ```bash
-docker compose up --build -d
+docker compose up --build -d backend jobs db
 ```
 
 Follow backend logs:
@@ -20,16 +18,23 @@ Follow backend logs:
 docker compose logs -f backend
 ```
 
-Run a one-off Rails console (uses the `backend` service):
+Run a one-off Rails console (uses the `backend`, `jobs` services):
 
 ```bash
-docker compose run --rm backend bin/rails console
+docker compose run --rm backend bin/rails c
+docker compose run --rm jobs bin/rails c
 ```
 
 Stop and remove containers and network (keeps volumes):
 
 ```bash
 docker compose down
+```
+to full clean-up
+```bash
+docker compose down
+docker volume rm exchange_rate_provider_data exchange_rate_provider_gems
+docker images --format "{{.Repository}}:{{.Tag}}" | grep '^exchange_rate_provider' | xargs -r docker rmi
 ```
 
 ## Run tests
@@ -38,4 +43,15 @@ docker compose run --rm backend-test bundle exec rspec
 ```
 
 ## Services
-* active job for backround jobs
+We are Czech National Bank as a provider to populate exchange rates(Rate model).
+The population happens by scheduling a ImportDailyCnbRatesJob job each working day through the solid queue.
+See config/recurring.yml
+
+## TIPS
+* to validate that jobs and backend containers have proper DB set up:
+```ruby
+exchange-rate-provider(dev):003> p Rate.connection_db_config.database # should route to prime DB
+"exchange_rate_provider_development"
+exchange-rate-provider(dev):004> p SolidQueue::Job.connection_db_config.database # should route to queue DB
+"exchange_rate_provider_development_queue"
+```

@@ -7,3 +7,9 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+Provider.find_or_create_by!(
+  code: 'cnb',
+  name: 'Czech National Bank',
+  api_url: 'https://www.cnb.cz/en/financial-markets',
+  time_zone: 'Europe/Prague'
+)

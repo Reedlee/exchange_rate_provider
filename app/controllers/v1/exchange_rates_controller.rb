@@ -12,7 +12,7 @@ class V1::ExchangeRatesController < ApplicationController
     elsif dates_range_params[:from] && dates_range_params[:to]
       scope.where(rate_date: dates_range_params[:from]..dates_range_params[:to])
     else
-      scope.none
+      scope.all.limit(50)
     end
   end
 

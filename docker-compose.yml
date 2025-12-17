@@ -1,7 +1,7 @@
 version: '3.8'
 
 services:
-  postgres-db:
+  db:
     image: postgres:14.5
     restart: unless-stopped
     environment:
@@ -26,12 +26,32 @@ services:
       - "3000:3000"
     environment:
       RAILS_ENV: development
-      DATABASE_HOST: postgres-db
+      DATABASE_HOST: db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: exchange_rate_provider_development
+      POSTGRES_PRIMARY_DB: exchange_rate_provider_development
+      POSTGRES_QUEUE_DB: exchange_rate_provider_development_queue
     depends_on:
-      - postgres-db
+      - db
+
+  jobs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: bash -lc "bundle install && bin/rails db:prepare || true && bin/jobs"
+    working_dir: /app
+    volumes:
+      - .:/app:cached
+      - gem_cache:/usr/local/bundle
+    environment:
+      RAILS_ENV: development
+      DATABASE_HOST: db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_PRIMARY_DB: exchange_rate_provider_development
+      POSTGRES_QUEUE_DB: exchange_rate_provider_development_queue
+    depends_on:
+      - db
 
   backend-test:
     build:
@@ -47,9 +67,9 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
       POSTGRES_DB: exchange_rate_provider_test
-      DATABASE_HOST: postgres-db
+      DATABASE_HOST: db
     depends_on:
-      - postgres-db
+      - db
 
 volumes:
   pgdata:

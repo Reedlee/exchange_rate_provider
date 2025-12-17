@@ -69,7 +69,7 @@ describe Providers::Cnb::Parser do
     end
 
     it 'raises an error when date line is malformed' do
-      [invalid_header_line, invalid_rate_line, unexpected_rate_date_line].each do |malformed_content|
+      [ invalid_header_line, invalid_rate_line, unexpected_rate_date_line ].each do |malformed_content|
         expect {
           parser.parse(malformed_content)
         }.to raise_error(::Providers::Cnb::Parser::UnexpectedFormatError)
