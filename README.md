@@ -1,5 +1,18 @@
 # README
 
+## API
+
+It has one endpoint with parameters:
+* `api/v1/exhange_rates` returns the latest 100 known rates per provider
+* `api/v1/exhange_rates?date=YYYY-MM-DD` returns rates per provider for this date
+* `api/v1/exhange_rates?from=YYYY-MM-DD&to=YYYY-MM-DD` returns rates per provider for those days
+For more information visit tests: spec/requests/v1/exchange_rates_spec.rb
+
+## Services
+We are Czech National Bank as a provider to populate exchange rates(Rate model).
+The population happens by scheduling a ImportDailyCnbRatesJob job each working day through the solid queue.
+See config/recurring.yml
+
 This README documents steps to get the application up and running locally.
 
 ## System dependencies
@@ -41,11 +54,6 @@ docker images --format "{{.Repository}}:{{.Tag}}" | grep '^exchange_rate_provide
 ```bash
 docker compose run --rm backend-test bundle exec rspec
 ```
-
-## Services
-We are Czech National Bank as a provider to populate exchange rates(Rate model).
-The population happens by scheduling a ImportDailyCnbRatesJob job each working day through the solid queue.
-See config/recurring.yml
 
 ## TIPS
 * to validate that jobs and backend containers have proper DB set up:

@@ -7,13 +7,15 @@ class V1::ExchangeRatesController < ApplicationController
 
   def rates
     scope = Rate.includes(:provider)
-    if dates_params[:date]
+    scope = if dates_params[:date]
       scope.where(rate_date: dates_params[:date])
     elsif dates_range_params[:from] && dates_range_params[:to]
       scope.where(rate_date: dates_range_params[:from]..dates_range_params[:to])
     else
-      scope.all.limit(50)
+      scope.by_latest_date
     end
+
+    scope.order(rate_date: :desc, from_currency: :asc).limit(100)
   end
 
   def dates_range_params
