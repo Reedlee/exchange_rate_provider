@@ -1,0 +1,75 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing/daily.txt?date=16.12.2025
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - www.cnb.cz
+  response:
+    status:
+      code: 200
+      message: '200'
+    headers:
+      Date:
+      - Wed, 17 Dec 2025 11:07:13 GMT
+      Last-Modified:
+      - Wed, 17 Dec 2025 11:05:00 GMT
+      Content-Type:
+      - text/plain;charset=UTF-8
+      Content-Length:
+      - '905'
+      X-Frame-Options:
+      - SAMEORIGIN
+      Access-Control-Allow-Origin:
+      - apl.cnb.cz
+      Set-Cookie:
+      - TS011598fb=017e9034107fd32d1245eb6d32b47c8006f04b7c229873f8c291857a405a247137d6f1f932f84bfcfe20845e46e6b1330ad02c2953;
+        Path=/; Domain=.www.cnb.cz
+    body:
+      encoding: UTF-8
+      string: |
+        16 Dec 2025 #243
+        Country|Currency|Amount|Code|Rate
+        Australia|dollar|1|AUD|13.707
+        Brazil|real|1|BRL|3.800
+        Bulgaria|lev|1|BGN|12.433
+        Canada|dollar|1|CAD|15.006
+        China|renminbi|1|CNY|2.933
+        Denmark|krone|1|DKK|3.255
+        EMU|euro|1|EUR|24.315
+        Hongkong|dollar|1|HKD|2.655
+        Hungary|forint|100|HUF|6.324
+        Iceland|krona|100|ISK|16.429
+        IMF|SDR|1|XDR|28.263
+        India|rupee|100|INR|22.715
+        Indonesia|rupiah|1000|IDR|1.237
+        Israel|new shekel|1|ILS|6.406
+        Japan|yen|100|JPY|13.354
+        Malaysia|ringgit|1|MYR|5.055
+        Mexico|peso|1|MXN|1.149
+        New Zealand|dollar|1|NZD|11.950
+        Norway|krone|1|NOK|2.029
+        Philippines|peso|100|PHP|35.223
+        Poland|zloty|1|PLN|5.761
+        Romania|leu|1|RON|4.775
+        Singapore|dollar|1|SGD|16.024
+        South Africa|rand|1|ZAR|1.231
+        South Korea|won|100|KRW|1.401
+        Sweden|krona|1|SEK|2.222
+        Switzerland|franc|1|CHF|25.999
+        Thailand|baht|100|THB|65.604
+        Turkey|lira|100|TRY|48.348
+        United Kingdom|pound|1|GBP|27.744
+        USA|dollar|1|USD|20.652
+  recorded_at: Wed, 17 Dec 2025 11:07:13 GMT
+recorded_with: VCR 6.3.1

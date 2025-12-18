@@ -1,7 +1,7 @@
 version: '3.8'
 
 services:
-  postgres-db:
+  db:
     image: postgres:14.5
     restart: unless-stopped
     environment:
@@ -17,7 +17,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    command: bash -lc "bundle install && bin/rails db:create db:migrate || true && bin/rails server -b 0.0.0.0"
+    command: bash -lc "bundle install && bin/rails db:prepare || true && bin/rails server -b 0.0.0.0"
     working_dir: /app
     volumes:
       - .:/app:cached
@@ -26,13 +26,53 @@ services:
       - "3000:3000"
     environment:
       RAILS_ENV: development
-      DATABASE_HOST: postgres-db
+      DATABASE_HOST: db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: exchange_rate_provider_development
+      POSTGRES_PRIMARY_DB: exchange_rate_provider_development
+      POSTGRES_QUEUE_DB: exchange_rate_provider_development_queue
     depends_on:
-      - postgres-db
+      - db
+
+  jobs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: bash -lc "bundle install && bin/rails db:prepare || true && bin/jobs"
+    working_dir: /app
+    volumes:
+      - .:/app:cached
+      - gem_cache:/usr/local/bundle
+    environment:
+      RAILS_ENV: development
+      DATABASE_HOST: db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_PRIMARY_DB: exchange_rate_provider_development
+      POSTGRES_QUEUE_DB: exchange_rate_provider_development_queue
+    depends_on:
+      - db
+
+  backend-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: bash -lc "bundle install && bin/rails db:reset RAILS_ENV=test || true && bundle exec rspec"
+    working_dir: /app
+    volumes:
+      - .:/app:cached
+      - gem_cache:/usr/local/bundle
+    environment:
+      RAILS_ENV: test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: exchange_rate_provider_test
+      DATABASE_HOST: db
+    depends_on:
+      - db
 
 volumes:
   pgdata:
+    name: exchange_rate_provider_data
   gem_cache:
+    name: exchange_rate_provider_gems

@@ -50,4 +50,10 @@ group :development, :test do
   gem "factory_bot_rails"
   gem "faker"
   gem "rubocop-rails", require: false
+  gem "pry-byebug"
+end
+
+group :test do
+  gem "vcr"
+  gem "webmock"
 end
